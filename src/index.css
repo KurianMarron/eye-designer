@@ -1,0 +1,9 @@
+:root {
+  font-family: system-ui, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  color: #222;
+  background: #fafafa;
+}
+
+body {
+  margin: 0;
+}
