@@ -1,0 +1,172 @@
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #666;
+}
+
+/* 左：大きいプレビュー / 右：えらぶ項目。狭い画面では縦に並べる */
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 縦並びのときはプレビューを固定しない（一覧が隠れてしまうため） */
+  .preview {
+    position: static;
+  }
+}
+
+/* ---------- プレビュー ---------- */
+
+.preview {
+  position: sticky;
+  top: 1rem;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
+.preview-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.preview-pair figure {
+  margin: 0;
+  text-align: center;
+}
+
+.preview-pair figcaption {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* 今の選択内容 */
+.preview-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.preview-summary div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #ddd;
+  padding: 0.25rem 0;
+}
+
+.preview-summary dt {
+  color: #888;
+}
+
+.preview-summary dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+.reset-button {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #666;
+  background: #f2f2f2;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #e6e6e6;
+}
+
+/* ---------- えらぶ項目（タブ＋カード） ---------- */
+
+.picker-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.picker-tab {
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: #555;
+  background: #fff;
+  border: 2px solid #e5e5e5;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.picker-tab:hover {
+  border-color: #e0a040;
+}
+
+.picker-tab.is-active {
+  color: #fff;
+  background: #e0a040;
+  border-color: #e0a040;
+  font-weight: bold;
+}
+
+.picker-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+  background: #fff;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 8%);
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    border-color 0.1s;
+}
+
+.option-card:hover {
+  transform: translateY(-2px);
+}
+
+.option-card.is-selected {
+  border-color: #e0a040;
+  background: #fff8ec;
+}

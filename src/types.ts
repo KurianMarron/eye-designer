@@ -1,6 +1,9 @@
 /** 瞳孔の形 */
 export type PupilShape = 'circle' | 'slit' | 'heart' | 'star' | 'diamond'
 
+/** ハイライトの形 */
+export type HighlightShape = 'circle' | 'oval' | 'sparkle' | 'star' | 'heart'
+
 /**
  * 虹彩（明）の形
  * - radial: 丸。下寄りの楕円が明るい色になる
@@ -39,13 +42,14 @@ export interface IrisLightLayer {
 export interface PupilLayer {
   shape: PupilShape
   color: string
-  /** 虹彩の半径に対する大きさ (0.1〜0.8) */
+  /** 虹彩の半径に対する大きさ (0〜0.9)。0 で瞳孔なし */
   size: number
   blur: number
 }
 
-/** ハイライト（白い光の点）。座標は虹彩の中心を (0,0)、半径を 1 とした相対値 */
+/** ハイライト（白い光）。座標は虹彩の中心を (0,0)、半径を 1 とした相対値 */
 export interface Highlight {
+  shape: HighlightShape
   x: number
   y: number
   r: number
@@ -55,7 +59,7 @@ export interface Highlight {
 
 /** 瞳1つ分のデザイン */
 export interface EyeDesign {
-  id: string
+  /** 読み上げ用の名前 */
   name: string
   ring: RingLayer
   irisDark: IrisDarkLayer
