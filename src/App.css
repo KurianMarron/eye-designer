@@ -1,57 +1,71 @@
+/*
+ * レイアウト
+ * - 横長の画面：左にえらぶ項目のサイドバー、右の残りの部分にプレビュー
+ * - 縦長の画面（スマホなど）：上にプレビュー、下にえらぶ項目
+ */
+
 .app {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
 }
 
 .app-header {
-  text-align: center;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #eee;
 }
 
 .app-header h1 {
-  margin: 0.5rem 0 0.25rem;
+  margin: 0;
+  font-size: 1.4rem;
 }
 
 .app-header p {
   margin: 0;
   color: #666;
+  font-size: 0.9rem;
 }
 
-/* 左：大きいプレビュー / 右：えらぶ項目。狭い画面では縦に並べる */
 .app-main {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
-  gap: 2rem;
-  margin-top: 1.5rem;
-  align-items: start;
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  grid-template-areas: 'options preview';
 }
 
-@media (max-width: 800px) {
-  .app-main {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* 縦並びのときはプレビューを固定しない（一覧が隠れてしまうため） */
-  .preview {
-    position: static;
-  }
+/* 左のサイドバー：ここだけスクロールする */
+.options {
+  grid-area: options;
+  overflow-y: auto;
+  padding: 1rem 1.25rem 2rem;
+  background: #fff;
+  border-right: 1px solid #eee;
 }
 
 /* ---------- プレビュー ---------- */
 
 .preview {
-  position: sticky;
-  top: 1rem;
-  background: #fff;
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+  grid-area: preview;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
 }
 
 .preview-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
 }
 
 .preview-pair figure {
@@ -59,9 +73,21 @@
   text-align: center;
 }
 
+/* 画面の高さに収まる大きさにする */
+.preview-pair svg {
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+}
+
 .preview-pair figcaption {
   color: #888;
   font-size: 0.9rem;
+}
+
+.preview-summary {
+  width: 100%;
+  max-width: 520px;
 }
 
 /* 今の選択内容 */
@@ -169,4 +195,63 @@
 .option-card.is-selected {
   border-color: #e0a040;
   background: #fff8ec;
+}
+
+/* ---------- 縦長の画面 ---------- */
+
+@media (orientation: portrait) {
+  .app {
+    height: auto;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'preview'
+      'options';
+  }
+
+  /* 項目をえらんでいる間も仕上がりが見えるよう、プレビューは上に固定する */
+  .preview {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+    overflow: visible;
+  }
+
+  .preview-pair {
+    gap: 1rem;
+    max-width: 520px;
+  }
+
+  .preview-pair svg {
+    max-height: 30vh;
+  }
+
+  /* 場所を取るので、縦長の画面では選択内容の一覧は出さない */
+  .preview-summary {
+    display: none;
+  }
+
+  .reset-button {
+    width: auto;
+    margin-top: 0.5rem;
+  }
+
+  .options {
+    overflow: visible;
+    border-right: none;
+    padding: 1rem;
+  }
 }
