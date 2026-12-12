@@ -9,7 +9,7 @@ import type {
 } from './types'
 
 /*
- * 瞳は「色」「虹彩のタイプ」「瞳孔」「ハイライトの形」「ハイライトの配置」「形（縦横比）」を
+ * 瞳は「色」「形状（縦横比）」「虹彩のタイプ」「瞳孔」「ハイライトの形」「ハイライトの配置」を
  * それぞれ選んで組み合わせて作る。選択肢を増やしたいときは、各リストに1件追加するだけで良い。
  * id は同じリストの中で重ならない英数字にすること
  */
@@ -206,7 +206,7 @@ export const HIGHLIGHT_LAYOUT_OPTIONS: HighlightLayoutOption[] = [
   { id: 'none', name: 'なし', spots: [] },
 ]
 
-/* ---------- 形（縦横比） ---------- */
+/* ---------- 形状（縦横比） ---------- */
 
 export interface AspectOption {
   id: string
@@ -246,11 +246,11 @@ export const DEFAULT_SELECTION: Selection = {
 /** 画面に並べる項目（タブ）の一覧 */
 export const CATEGORIES: { key: keyof Selection; label: string; options: { id: string; name: string }[] }[] = [
   { key: 'color', label: '色', options: COLOR_OPTIONS },
+  { key: 'aspect', label: '形状', options: ASPECT_OPTIONS },
   { key: 'iris', label: '虹彩', options: IRIS_OPTIONS },
   { key: 'pupil', label: '瞳孔', options: PUPIL_OPTIONS },
   { key: 'highlightShape', label: 'ハイライトの形', options: HIGHLIGHT_SHAPE_OPTIONS },
   { key: 'highlightLayout', label: 'ハイライトの配置', options: HIGHLIGHT_LAYOUT_OPTIONS },
-  { key: 'aspect', label: '縦横比', options: ASPECT_OPTIONS },
 ]
 
 /** id から選択肢を探す。見つからなければ先頭を返す */

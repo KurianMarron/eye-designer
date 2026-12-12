@@ -23,6 +23,17 @@ function App() {
 
       <main className="app-main">
         <section className="preview" aria-label="今の瞳">
+          {/* サイドバーは瞳の編集に集中させ、できあがった瞳の保存・印刷はプレビュー側に置く */}
+          <div className="preview-toolbar">
+            <button
+              type="button"
+              className="output-button"
+              onClick={() => window.alert('印刷用データの出力は準備中です。')}
+            >
+              保存・印刷
+            </button>
+          </div>
+
           {/* 光の向きをそろえるため、左右とも同じ向きで表示する */}
           <div className="preview-pair">
             <figure>

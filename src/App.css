@@ -35,7 +35,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  grid-template-columns: minmax(360px, 600px) minmax(0, 1fr);
   grid-template-areas: 'options preview';
 }
 
@@ -51,6 +51,7 @@
 /* ---------- プレビュー ---------- */
 
 .preview {
+  position: relative;
   grid-area: preview;
   display: flex;
   flex-direction: column;
@@ -58,6 +59,30 @@
   justify-content: center;
   padding: 1.5rem 2rem;
   overflow-y: auto;
+}
+
+/* プレビューの右上：保存・印刷 */
+.preview-toolbar {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+.output-button {
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #fff;
+  background: #e0a040;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
+  cursor: pointer;
+}
+
+.output-button:hover {
+  background: #c98a2c;
 }
 
 .preview-pair {
@@ -134,33 +159,61 @@
 
 /* ---------- えらぶ項目（タブ＋カード） ---------- */
 
+/* フォルダーのタブのような見た目。選択中のタブは下のパネルとつながって見える */
 .picker-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  align-items: flex-end;
+  padding-top: 1rem;
+  background: #fff;
+  border-bottom: 2px solid #d9d9d9;
 }
 
 .picker-tab {
-  padding: 0.6rem 1.1rem;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 0 -1px -2px;
+  padding: 0 0.25rem;
   font: inherit;
-  font-size: 1rem;
-  color: #555;
-  background: #fff;
-  border: 2px solid #e5e5e5;
-  border-radius: 999px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: #888;
+  background: #f1f1f1;
+  border: 2px solid #d9d9d9;
+  border-radius: 14px 14px 0 0;
   cursor: pointer;
 }
 
 .picker-tab:hover {
-  border-color: #e0a040;
+  color: #555;
 }
 
 .picker-tab.is-active {
-  color: #fff;
-  background: #e0a040;
-  border-color: #e0a040;
+  position: relative;
+  height: 54px;
   font-weight: bold;
+  color: #222;
+  background: #fff;
+  border-bottom-color: #fff;
+}
+
+.picker-panel {
+  padding-top: 1rem;
+}
+
+.picker-section:first-child h3 {
+  margin-top: 0;
+}
+
+.picker-section h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: #555;
 }
 
 .picker-cards {
@@ -230,6 +283,18 @@
     overflow: visible;
   }
 
+  /* 縦長の画面では瞳に重ならないよう、右上に1行取って置く */
+  .preview-toolbar {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: 0.25rem;
+  }
+
+  .output-button {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+  }
+
   .preview-pair {
     gap: 1rem;
     max-width: 520px;
@@ -252,6 +317,11 @@
   .options {
     overflow: visible;
     border-right: none;
-    padding: 1rem;
+    padding: 0 1rem 1rem;
+  }
+
+  /* 縦長の画面ではプレビューが上に固定されるので、タブは固定しない */
+  .picker-tabs {
+    position: static;
   }
 }
